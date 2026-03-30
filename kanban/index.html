@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskflow — Kanban Board</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">TF</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" title="Board">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </a>
+        <a href="#" class="nav-item" title="List">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </a>
+        <a href="#" class="nav-item" title="Analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </a>
+      </nav>
+      <div class="sidebar-avatars">
+        <div class="avatar" style="background:#7c5cfc">D</div>
+        <div class="avatar" style="background:#06d6a0">A</div>
+        <div class="avatar" style="background:#ff5c35">M</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-left">
+          <h1>Product Roadmap</h1>
+          <span class="header-tag">Q2 2025</span>
+        </div>
+        <div class="header-right">
+          <div class="filter-group">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Design</button>
+            <button class="filter-btn">Dev</button>
+            <button class="filter-btn">QA</button>
+          </div>
+          <button class="btn-add" id="btnAddTask">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add task
+          </button>
+        </div>
+      </header>
+
+      <!-- BOARD -->
+      <div class="board" id="board">
+
+        <div class="column" data-col="backlog">
+          <div class="column-header">
+            <div class="col-title">
+              <span class="col-dot" style="background:#6b7280"></span>
+              Backlog
+            </div>
+            <span class="col-count" id="count-backlog">0</span>
+          </div>
+          <div class="cards" id="col-backlog" ondragover="onDragOver(event)" ondrop="onDrop(event,'backlog')"></div>
+          <button class="col-add-btn" onclick="openModal('backlog')">+ Add card</button>
+        </div>
+
+        <div class="column" data-col="todo">
+          <div class="column-header">
+            <div class="col-title">
+              <span class="col-dot" style="background:#3b82f6"></span>
+              To Do
+            </div>
+            <span class="col-count" id="count-todo">0</span>
+          </div>
+          <div class="cards" id="col-todo" ondragover="onDragOver(event)" ondrop="onDrop(event,'todo')"></div>
+          <button class="col-add-btn" onclick="openModal('todo')">+ Add card</button>
+        </div>
+
+        <div class="column" data-col="inprogress">
+          <div class="column-header">
+            <div class="col-title">
+              <span class="col-dot" style="background:#f59e0b"></span>
+              In Progress
+            </div>
+            <span class="col-count" id="count-inprogress">0</span>
+          </div>
+          <div class="cards" id="col-inprogress" ondragover="onDragOver(event)" ondrop="onDrop(event,'inprogress')"></div>
+          <button class="col-add-btn" onclick="openModal('inprogress')">+ Add card</button>
+        </div>
+
+        <div class="column" data-col="review">
+          <div class="column-header">
+            <div class="col-title">
+              <span class="col-dot" style="background:#a855f7"></span>
+              Review
+            </div>
+            <span class="col-count" id="count-review">0</span>
+          </div>
+          <div class="cards" id="col-review" ondragover="onDragOver(event)" ondrop="onDrop(event,'review')"></div>
+          <button class="col-add-btn" onclick="openModal('review')">+ Add card</button>
+        </div>
+
+        <div class="column" data-col="done">
+          <div class="column-header">
+            <div class="col-title">
+              <span class="col-dot" style="background:#10b981"></span>
+              Done
+            </div>
+            <span class="col-count" id="count-done">0</span>
+          </div>
+          <div class="cards" id="col-done" ondragover="onDragOver(event)" ondrop="onDrop(event,'done')"></div>
+          <button class="col-add-btn" onclick="openModal('done')">+ Add card</button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2>New task</h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <input class="modal-input" id="taskTitle" placeholder="Task title..." maxlength="80" />
+      <textarea class="modal-textarea" id="taskDesc" placeholder="Description (optional)..." rows="3"></textarea>
+      <div class="modal-row">
+        <select class="modal-select" id="taskPriority">
+          <option value="low">Low priority</option>
+          <option value="medium" selected>Medium priority</option>
+          <option value="high">High priority</option>
+        </select>
+        <select class="modal-select" id="taskLabel">
+          <option value="design">Design</option>
+          <option value="dev" selected>Dev</option>
+          <option value="qa">QA</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-create" onclick="createTask()">Create task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
